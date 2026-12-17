@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRFAN STUDENT AI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08111f;color:#eaf2ff;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;padding:20px 5px}
+h1{color:#38e6b0;font-size:25px}
+.card{background:#14243a;border:1px solid #29415f;border-radius:14px;padding:16px;margin:13px 0}
+label{display:block;margin:12px 0 6px}
+select,button{width:100%;padding:13px;border-radius:9px;border:0;font-size:16px}
+select{background:#eaf2ff;color:#08111f}
+button{background:#12c99a;color:#061b17;font-weight:bold;margin-top:16px}
+.signal{text-align:center;font-size:30px;font-weight:bold;padding:15px;color:#ffd66b}
+.small{color:#9fb4cc;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>IRFAN STUDENT AI PRO</h1>
+<p>AI Trading Analysis Dashboard</p>
+<p class="small">Educational prototype — not a live signal service</p>
+</header>
+
+<div class="card">
+<h3>Market Selection</h3>
+<label>Market</label>
+<select id="market">
+<option>EUR/USD</option><option>GBP/USD</option>
+<option>USD/JPY</option><option>XAU/USD Gold</option>
+<option>BTC/USD</option><option>Quotex OTC (demo only)</option>
+</select>
+<label>Timeframe</label>
+<select id="tf">
+<option>1 minute</option><option>2 minutes</option>
+<option>5 minutes</option><option>15 minutes</option>
+<option>30 minutes</option><option>1 hour</option>
+</select>
+<label>Risk</label>
+<select id="risk">
+<option>1%</option><option>2%</option><option>3% maximum</option>
+</select>
+<button onclick="analyze()">ANALYZE MARKET</button>
+</div>
+
+<div class="card">
+<h3>Signal Result</h3>
+<div class="signal" id="signal">WAIT</div>
+<p id="reason">Live market data not connected.</p>
+<p id="confidence">Confidence: Not available</p>
+</div>
+
+<div class="card">
+<h3>Analysis Modules</h3>
+<p>Price Action • Candlestick Patterns</p>
+<p>SMC • ICT • Order Flow</p>
+<p>EMA • RSI • MACD • Bollinger Bands</p>
+<p>Risk Management • Signal History</p>
+<p class="small">Modules listed here are planned; they are not yet connected.</p>
+</div>
+
+<script>
+function analyze(){
+document.getElementById("signal").textContent="WAIT";
+document.getElementById("reason").textContent=
+"Market feed aur AI backend abhi connect nahi hain. Fake CALL/PUT signal nahi diya jayega.";
+document.getElementById("confidence").textContent=
+"Confidence: Not available — no verified data";
+}
+</script>
+</body>
+</html>
